@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon Site</title>
+  <meta name="description" content="Site vitrine simple, moderne et responsive." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#111827;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --brand:#7c3aed;
+      --brand2:#22c55e;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(34,197,94,.25), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:24px;}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,15,23,.85), rgba(11,15,23,.55));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding:14px 24px;
+      max-width:var(--max); margin:0 auto;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow:0 0 0 6px rgba(124,58,237,.15);
+    }
+    .links{display:flex; gap:18px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{color:var(--muted); font-weight:600; font-size:14px}
+    .links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text); font-weight:700; font-size:14px;
+      transition:transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.06)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), #4f46e5);
+      border-color: transparent;
+      box-shadow: 0 12px 30px rgba(124,58,237,.25);
+    }
+
+    .hero{
+      padding:60px 0 30px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:26px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:600;
+      width:fit-content;
+    }
+    .badge span{
+      width:8px;height:8px;border-radius:999px;
+      background: var(--brand2);
+      box-shadow:0 0 0 5px rgba(34,197,94,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: clamp(16px, 1.6vw, 18px);
+      margin:0 0 18px;
+      max-width: 62ch;
+    }
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .card{
+      background: rgba(17,24,39,.72);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroCard{
+      padding:18px;
+    }
+    .heroCard .top{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      padding:12px 12px 10px;
+      border-bottom:1px solid var(--border);
+    }
+    .pill{
+      font-size:12px; color:var(--muted);
+      padding:6px 10px; border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    .statgrid{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:10px; padding:12px;
+    }
+    .stat{
+      padding:14px 12px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background: rgba(255,255,255,.03);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat small{color:var(--muted)}
+    .sections{padding:10px 0 40px}
+    .sectionTitle{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:14px; margin:22px 0 12px;
+    }
+    .sectionTitle h2{margin:0; font-size:22px; letter-spacing:-.2px}
+    .sectionTitle p{margin:0; color:var(--muted); font-size:14px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .feature{
+      padding:16px;
+    }
+    .icon{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(124,58,237,.25), rgba(34,197,94,.18));
+      border:1px solid rgba(255,255,255,.10);
+      margin-bottom:10px;
+      font-size:20px;
+    }
+    .feature h3{margin:4px 0 6px; font-size:16px}
+    .feature p{margin:0; color:var(--muted); font-size:14px}
+
+    .about{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .about .box{padding:16px}
+    .list{margin:10px 0 0; padding:0; list-style:none}
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 0; border-bottom:1px dashed rgba(255,255,255,.10);
+      color:var(--muted); font-size:14px;
+    }
+    .list li:last-child{border-bottom:0}
+    .check{
+      width:18px;height:18px;border-radius:6px;
+      background: rgba(34,197,94,.18);
+      border:1px solid rgba(34,197,94,.28);
+      display:grid;place-items:center;
+      color:#86efac;
+      flex:0 0 auto;
+      margin-top:2px;
+      font-size:12px;
+    }
+
+    form{
+      display:grid; gap:10px;
+      padding:16px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .hint{color:var(--muted); font-size:12px; margin-top:-4px}
+
+    footer{
+      border-top:1px solid var(--border);
+      padding:22px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:36px}
+      .grid{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .statgrid{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <span class="dot"></span>
+      <span>MonSite</span>
+    </div>
+    <nav class="links" aria-label="Navigation">
+      <a href="#services">Services</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="badge"><span></span> En ligne en 2 minutes • Responsive • Moderne</div>
+      <h1>Un site propre, rapide et stylé.</h1>
+      <p class="sub">
+        Présente ton projet, ton association, ou ton activité. Ce template est prêt à l’emploi :
+        sections claires, design moderne, et formulaire de contact.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#services">Voir les services</a>
+        <a class="btn" href="#apropos">Découvrir</a>
+      </div>
+    </div>
+
+    <div class="card heroCard">
+      <div class="top">
+        <div>
+          <b style="display:block;font-size:16px">Aperçu</b>
+          <small style="color:var(--muted)">Statistiques exemple</small>
+        </div>
+        <span class="pill">v1.0</span>
+      </div>
+      <div class="statgrid">
+        <div class="stat"><b>+24</b><small>Projets</small></div>
+        <div class="stat"><b>99%</b><small>Satisfaction</small></div>
+        <div class="stat"><b>48h</b><small>Livraison</small></div>
+      </div>
+      <div style="padding:0 12px 14px;color:var(--muted);font-size:13px">
+        Remplace ces chiffres et ce texte par ton vrai contenu.
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="sections">
+    <div class="sectionTitle">
+      <h2>Services</h2>
+      <p>Ce que tu peux mettre en avant</p>
+    </div>
+    <div class="grid">
+      <div class="card feature">
+        <div class="icon">⚡️</div>
+        <h3>Rapide</h3>
+        <p>Un site léger qui se charge vite, même sur mobile.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">📱</div>
+        <h3>Responsive</h3>
+        <p>Il s’adapte automatiquement à toutes les tailles d’écran.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">✨</div>
+        <h3>Moderne</h3>
+        <p>Un design clean avec des cartes, une hero et des sections.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos" class="sections">
+    <div class="sectionTitle">
+      <h2>À propos</h2>
+      <p>Explique qui tu es / ton projet</p>
+    </div>
+
+    <div class="about">
+      <div class="card box">
+        <h3 style="margin:0 0 6px">Ton histoire</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px">
+          Ici tu racontes en 5-6 lignes : qui tu es, ce que tu proposes, pour qui, et pourquoi.
+        </p>
+
+        <ul class="list">
+          <li><span class="check">✓</span><span>Proposition de valeur claire</span></li>
+          <li><span class="check">✓</span><span>Preuves (résultats, photos, avis)</span></li>
+          <li><span class="check">✓</span><span>Appel à l’action (contact, devis)</span></li>
+        </ul>
+      </div>
+
+      <div class="card box">
+        <h3 style="margin:0 0 6px">Infos rapides</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px">
+          Mets ton email, ta zone (Paris), tes horaires, tes réseaux, etc.
+        </p>
+        <ul class="list">
+          <li><span class="check">✓</span><span>Email : <span id="email">tonmail@example.com</span></span></li>
+          <li><span class="check">✓</span><span>Ville : Paris</span></li>
+          <li><span class="check">✓</span><span>Instagram : @toncompte</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="sections">
+    <div class="sectionTitle">
+      <h2>Contact</h2>
+      <p>Formulaire (version démo)</p>
+    </div>
+
+    <div class="card">
+      <form id="contactForm">
+        <input name="name" placeholder="Ton nom" required />
+        <input name="email" type="email" placeholder="Ton email" required />
+        <textarea name="message" placeholder="Ton message" required></textarea>
+        <div class="hint">Ce formulaire est en démo : il ouvre ton appli mail avec le message pré-rempli.</div>
+        <button class="btn primary" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="container" style="padding-left:0;padding-right:0">
+    <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> MonSite • Tous droits réservés</div>
+      <div>Fait avec ❤️</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Année auto
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Formulaire démo -> ouvre un email (mailto)
+  document.getElementById("contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const name = data.get("name");
+    const email = data.get("email");
+    const message = data.get("message");
+
+    const to = "tonmail@example.com"; // <-- remplace par TON email
+    const subject = encodeURIComponent("Contact depuis le site");
+    const body = encodeURIComponent(
+      `Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
